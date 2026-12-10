@@ -46,7 +46,7 @@ cprogrammingproject
 
 ## 5. 프로그램 동작 결과
 - **초기 실행 및 바둑판 출력**: <img width="864" height="434" alt="image" src="<img width="503" height="384" alt="image" src="https://github.com/user-attachments/assets/be470667-adc3-4fac-b44c-f661c58bb992" />
-" />
+
 
 - **방향키 이동 및 착수 진행 화면,승리 판정 및 재시작 문의 화면**: <img width="728" height="545" alt="image" src="https://github.com/user-attachments/assets/18a70276-1ad9-473e-9243-1f63feab333a" />
 
