@@ -90,7 +90,43 @@ void drawBoard(void) {
     printf(" 조작: 방향키(커서 이동) / ESC(종료)  [스페이스/엔터: 착수]\n");
     printf("--------------------------------------------------\n");
     printf("%s\n", showWarning ? " [알림] 이미 돌이 놓인 자리입니다!"
-                               : "                                        ");
+        : "                                        ");
+}
+
+int checkWin(int x, int y, int player) {
+    int dx[4] = { 1, 0, 1, 1 };
+    int dy[4] = { 0, 1, 1, -1 };
+
+    for (int dir = 0; dir < 4; dir++) {
+        int count = 1;
+
+        for (int step = 1; step < 5; step++) {
+            int nx = x + dx[dir] * step;
+            int ny = y + dy[dir] * step;
+            if (nx >= 0 && nx < BOARD_SIZE && ny >= 0 && ny < BOARD_SIZE && board[ny][nx] == player) {
+                count++;
+            }
+            else {
+                break;
+            }
+        }
+
+        for (int step = 1; step < 5; step++) {
+            int nx = x - dx[dir] * step;
+            int ny = y - dy[dir] * step;
+            if (nx >= 0 && nx < BOARD_SIZE && ny >= 0 && ny < BOARD_SIZE && board[ny][nx] == player) {
+                count++;
+            }
+            else {
+                break;
+            }
+        }
+
+        if (count >= 5) {
+            return 1;
+        }
+    }
+    return 0;
 }
 
 int main(void) {
@@ -118,6 +154,17 @@ int main(void) {
             if (board[cursorY][cursorX] == 0) {
                 board[cursorY][cursorX] = currentTurn;
                 moveCount++;
+
+                // 방금 놓은 돌로 5목이 되었는지 확인
+                if (checkWin(cursorX, cursorY, currentTurn)) {
+                    cursorX = -1;   // 커서를 숨겨 마지막 돌이 보이게 함
+                    drawBoard();
+                    printf(" [승리] %s 승리! ESC를 누르면 종료합니다.\n",
+                        (currentTurn == 1) ? "Player 1 (● 흑돌)" : "Player 2 (○ 백돌)");
+                    while (_getch() != ESC) {}
+                    break;
+                }
+
                 currentTurn = (currentTurn == 1) ? 2 : 1;
             }
             else {
