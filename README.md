@@ -46,7 +46,8 @@ cprogrammingproject
 ## 5. 프로그램 동작 결과
 - **초기 실행 및 바둑판 출력**: screenshot1
 - **방향키 이동 및 착수 진행 화면**: screenshot2
-- **승리 판정 및 재시작 문의 화면**: screenshot3
+- **승리 판정 및 재시작 문의 화면**: <img width="920" height="450" alt="image" src="https://github.com/user-attachments/assets/bac2e3b3-f688-40f4-8b55-8aefbd2722e9" />
+
 
 - ---
 
